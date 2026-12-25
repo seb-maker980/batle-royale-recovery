@@ -1,0 +1,18 @@
+{
+  "name": "Battle Royale Simulator",
+  "short_name": "Battle Royale",
+  "description": "A local-first map battle game for AI-assisted storytelling.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#11100d",
+  "theme_color": "#15130f",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
