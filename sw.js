@@ -1,10 +1,10 @@
-const CACHE_NAME = 'battle-royale-recovered-v2';
+const CACHE_NAME = 'battle-royale-recovered-v3';
 const CORE_FILES = [
   './',
   './index.html',
   './assets/index-ByybxvsF.js',
-  './assets/index-recovered-v2.css',
-  './assets/viewer-enhancements.js',
+  './assets/index-recovered-v3.css',
+  './assets/viewer-enhancements-v2.js',
   './icon.svg',
   './manifest.webmanifest',
   './placeholder-map.svg',
