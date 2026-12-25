@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <defs>
+    <radialGradient id="sea" cx="50%" cy="40%" r="75%">
+      <stop offset="0" stop-color="#33433e"/>
+      <stop offset="1" stop-color="#101817"/>
+    </radialGradient>
+    <linearGradient id="land" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#766d4c"/>
+      <stop offset="1" stop-color="#3d3a2c"/>
+    </linearGradient>
+    <filter id="shadow"><feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#000" flood-opacity=".55"/></filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sea)"/>
+  <g opacity=".16" stroke="#b8c6ae" fill="none">
+    <path d="M0 170C310 110 500 230 770 170s520-90 830 20M0 690c260-80 490 60 760-20s540-40 840 25"/>
+    <path d="M120 0c80 260-20 520 80 900M1420 0c-70 280 20 570-70 900"/>
+  </g>
+  <path filter="url(#shadow)" fill="url(#land)" stroke="#a18e5b" stroke-width="8" d="M224 664c-82-98-47-222 48-276 38-22 67-67 96-122 34-65 119-91 191-60 75 32 114-54 202-62 98-10 126 79 202 96 89 20 178-29 257 32 66 51 49 137 117 194 69 58 24 157-53 189-91 38-123 115-232 92-84-18-137 16-216 48-90 37-166-25-245-26-94-1-153 78-246 29-43-22-80-75-121-134z"/>
+  <g fill="none" stroke="#d9c88c" stroke-width="5" opacity=".38">
+    <path d="M332 652c125-104 238-96 349-228 93-110 232-105 331-26 91 72 173 96 267 147"/>
+    <path d="M428 303c58 107 148 180 282 232 142 54 261 37 391 154"/>
+  </g>
+  <g fill="#1d231d" opacity=".72">
+    <path d="M396 408l42-92 40 92zm67 35 34-76 33 76zm664 31 44-96 43 96zm-88-62 31-71 31 71z"/>
+  </g>
+  <g fill="#b9a66d" opacity=".6">
+    <circle cx="500" cy="560" r="13"/><circle cx="794" cy="326" r="13"/><circle cx="1048" cy="573" r="13"/>
+  </g>
+  <text x="800" y="835" text-anchor="middle" fill="#ded2ac" opacity=".65" font-family="Georgia,serif" font-size="34" letter-spacing="9">THE SHATTERED REACH</text>
+</svg>
