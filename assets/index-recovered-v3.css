@@ -661,7 +661,7 @@ textarea {
   box-shadow: 0 0 0 4px rgb(240 87 74 / 0.35), 0 0 14px var(--red);
 }
 
-.map-character.is-shooter {
+.map-character.is-shooter > img {
   border-color: #f6db53;
 }
 
@@ -742,6 +742,42 @@ textarea {
 .map-marker:first-child { margin-left: 0; }
 .map-marker--heal { color: #88e18d; }
 .map-marker--danger { color: #ff8b80; }
+
+.map-stage[data-map-rotation="1"] .area-name {
+  transform: translateX(-50%) rotate(-90deg);
+}
+
+.map-stage[data-map-rotation="2"] .area-name {
+  transform: translateX(-50%) rotate(-180deg);
+}
+
+.map-stage[data-map-rotation="3"] .area-name {
+  transform: translateX(-50%) rotate(-270deg);
+}
+
+.map-stage[data-map-rotation="1"] .map-character-stack {
+  transform: translate(-50%, -50%) rotate(-90deg);
+}
+
+.map-stage[data-map-rotation="2"] .map-character-stack {
+  transform: translate(-50%, -50%) rotate(-180deg);
+}
+
+.map-stage[data-map-rotation="3"] .map-character-stack {
+  transform: translate(-50%, -50%) rotate(-270deg);
+}
+
+.map-stage[data-map-rotation="1"] .map-marker-stack {
+  transform: translateX(-50%) rotate(-90deg);
+}
+
+.map-stage[data-map-rotation="2"] .map-marker-stack {
+  transform: translateX(-50%) rotate(-180deg);
+}
+
+.map-stage[data-map-rotation="3"] .map-marker-stack {
+  transform: translateX(-50%) rotate(-270deg);
+}
 
 .area-inspector,
 .placement-controls {
@@ -989,6 +1025,24 @@ textarea {
   padding: 14px;
 }
 
+.map-panel.is-map-rotated {
+  overflow: hidden;
+}
+
+body.map-enhanced-fullscreen-open {
+  overflow: hidden;
+}
+
+.map-panel.is-enhanced-fullscreen {
+  position: fixed !important;
+  z-index: 200;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  margin: 0;
+}
+
 .map-panel.is-fullscreen {
   width: 100vw;
   height: 100vh;
@@ -1058,6 +1112,33 @@ textarea {
 
 .dock-mini-button {
   min-width: 92px;
+}
+
+.map-control-button {
+  align-items: center;
+  justify-content: center;
+}
+
+.dock-mini-row .map-control-button {
+  display: grid;
+  gap: 4px;
+  place-items: center;
+}
+
+.map-control-icon {
+  display: block;
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.map-fullscreen-button {
+  display: none;
+}
+
+.map-float-controls .map-control-button,
+.map-float-controls .map-fullscreen-button {
+  display: inline-grid;
+  place-items: center;
 }
 
 .map-float-controls,
@@ -1362,7 +1443,37 @@ textarea {
   }
 }
 
+@media (hover: none), (pointer: coarse) {
+  .map-fullscreen-button {
+    display: inline-flex;
+  }
+}
+
 @media (max-width: 720px) {
+  .map-fullscreen-button {
+    display: inline-flex;
+  }
+
+  .map-panel.is-fullscreen .map-float-controls {
+    right: 10px;
+    bottom: 10px;
+    left: 10px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) repeat(4, 48px);
+    gap: 6px;
+  }
+
+  .map-panel.is-fullscreen .map-float-button {
+    min-width: 0;
+    padding-inline: 0.55rem;
+  }
+
+  .map-panel.is-fullscreen .map-scale-slider {
+    top: 10px;
+    right: 10px;
+    bottom: auto;
+  }
+
   .app-shell {
     width: min(100% - 18px, 1500px);
     padding-top: 18px;

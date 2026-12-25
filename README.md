@@ -18,6 +18,8 @@ The simulator stores campaigns and images locally in IndexedDB. Export regular b
 - Swipe or drag left and right to move between characters in that cell.
 - On a grayscale dead character, swipe or drag upward to use an image from the clipboard. Pressing **Ctrl+V** while inspecting it also works.
 - Swipe or drag downward to undo the replacement and restore the grayscale death image.
+- Use **Rotate 90°** during battle to turn the map clockwise while keeping labels and portraits upright.
+- On mobile or touch layouts, use **Full screen** to expand the map; use the same control to exit.
 
 ## Run locally
 
