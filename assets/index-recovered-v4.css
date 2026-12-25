@@ -1119,8 +1119,13 @@ body.map-enhanced-fullscreen-open {
   justify-content: center;
 }
 
-.dock-mini-row .map-control-button {
+.dock-mini-row .map-rotate-button {
   display: grid;
+  gap: 4px;
+  place-items: center;
+}
+
+.dock-mini-row .map-fullscreen-button {
   gap: 4px;
   place-items: center;
 }
@@ -1445,13 +1450,13 @@ body.map-enhanced-fullscreen-open {
 
 @media (hover: none), (pointer: coarse) {
   .map-fullscreen-button {
-    display: inline-flex;
+    display: grid;
   }
 }
 
 @media (max-width: 720px) {
   .map-fullscreen-button {
-    display: inline-flex;
+    display: grid;
   }
 
   .map-panel.is-fullscreen .map-float-controls {
