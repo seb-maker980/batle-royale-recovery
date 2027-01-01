@@ -21,6 +21,22 @@ The simulator stores campaigns and images locally in IndexedDB. Export regular b
 - Use **Rotate 90°** during battle to turn the map clockwise while keeping labels and portraits upright.
 - On mobile or touch layouts, use **Full screen** to expand the map; use the same control to exit.
 
+## Wave Survival mode
+
+Open **Wave Survival** from the simulator header or visit `wave.html` directly. It is a separate single-player mode with independent settings and IndexedDB storage.
+
+- Existing Battle Royale characters can be included or excluded from waves.
+- Each character has folders for idle, gun-raised, fatal hit, non-fatal hit, dead-upright, and dead-flat frames.
+- Every folder has built-in placeholders and supports upload, drag-and-drop, clipboard paste, reordering, deletion, and per-frame head calibration.
+- Shared folders hold blood-spray animations and persistent blood-pool images.
+- Enemies cycle idle frames, wait, move, detect line of sight after a random delay, then aim and fire.
+- Calibrated headshots play the fatal sequence. Body shots only stagger.
+- Upright and flat corpse outcomes are chance-based. Shooting an upright corpse again physically knocks it flat.
+- Corpses and blood remain for the entire run.
+- Desktop uses WASD, mouse look, and click-to-fire. Mobile uses movement, look, and fire touch controls.
+
+The 3D runtime vendors Three.js 0.188.0 under its MIT license. See `assets/vendor/THREE-LICENSE.txt`.
+
 ## Run locally
 
 Serve this directory over HTTP. For example:

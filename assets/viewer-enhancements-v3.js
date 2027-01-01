@@ -216,7 +216,25 @@ const updateControlLabels = () => {
     });
 };
 
+const ensureWaveSurvivalLauncher = () => {
+  const container = document.querySelector(
+    ".setup-header-actions, .game-header-actions",
+  );
+  if (!container || container.querySelector(".wave-survival-launcher")) {
+    return;
+  }
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "secondary-button wave-survival-launcher";
+  button.textContent = "Wave Survival";
+  button.addEventListener("click", () => {
+    window.location.assign(new URL("./wave.html", document.baseURI));
+  });
+  container.prepend(button);
+};
+
 const ensureMapControls = () => {
+  ensureWaveSurvivalLauncher();
   const panel = getMapPanel();
   if (!panel) {
     return;

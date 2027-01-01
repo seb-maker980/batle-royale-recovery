@@ -14,5 +14,20 @@
       "type": "image/svg+xml",
       "purpose": "any maskable"
     }
+  ],
+  "shortcuts": [
+    {
+      "name": "Wave Survival",
+      "short_name": "Wave Survival",
+      "description": "Open the separate first-person wave survival mode.",
+      "url": "./wave.html",
+      "icons": [
+        {
+          "src": "./icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    }
   ]
 }
