@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#111820" />
+    <meta
+      name="description"
+      content="A local-first first-person wave survival mode using personalized character artwork."
+    />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./assets/wave/wave-survival.css" />
+    <title>Wave Survival</title>
+  </head>
+  <body>
+    <div id="wave-app" class="wave-app">
+      <header class="wave-header">
+        <div>
+          <p class="wave-eyebrow">Battle Royale · Separate mode</p>
+          <h1>Wave Survival</h1>
+        </div>
+        <div class="wave-header-actions">
+          <a class="wave-button wave-button--ghost" href="./"
+            >Back to simulator</a
+          >
+          <button
+            id="wave-open-settings"
+            class="wave-button wave-button--secondary"
+            type="button"
+          >
+            Settings
+          </button>
+        </div>
+      </header>
+
+      <nav class="wave-tabs" aria-label="Wave Survival sections">
+        <button class="is-active" type="button" data-wave-view="home">
+          Play
+        </button>
+        <button type="button" data-wave-view="characters">Characters</button>
+        <button type="button" data-wave-view="settings">Settings</button>
+      </nav>
+
+      <main class="wave-main">
+        <section
+          id="wave-view-home"
+          class="wave-view is-active"
+          aria-labelledby="wave-home-title"
+        >
+          <div class="wave-hero-card">
+            <div>
+              <p class="wave-eyebrow">Single-player arena</p>
+              <h2 id="wave-home-title">Survive as long as you can</h2>
+              <p>
+                Enemies wait, move, detect you after a random delay, then raise
+                their guns and fire. Body shots stagger. Calibrated headshots
+                kill.
+              </p>
+            </div>
+            <button
+              id="wave-start"
+              class="wave-button wave-button--primary wave-start-button"
+              type="button"
+            >
+              Start wave 1
+            </button>
+          </div>
+
+          <div class="wave-dashboard-grid">
+            <article class="wave-panel wave-stat-panel">
+              <span>Included characters</span>
+              <strong id="wave-included-count">0</strong>
+              <button
+                class="wave-text-button"
+                type="button"
+                data-wave-view="characters"
+              >
+                Choose characters
+              </button>
+            </article>
+            <article class="wave-panel wave-stat-panel">
+              <span>Opening wave</span>
+              <strong id="wave-opening-count">3</strong>
+              <button
+                class="wave-text-button"
+                type="button"
+                data-wave-view="settings"
+              >
+                Change difficulty
+              </button>
+            </article>
+            <article class="wave-panel wave-stat-panel">
+              <span>Saved locally</span>
+              <strong>IndexedDB</strong>
+              <small>Artwork and calibration stay on this device.</small>
+            </article>
+          </div>
+
+          <section class="wave-panel wave-help-panel">
+            <h3>Controls</h3>
+            <div class="wave-help-grid">
+              <p>
+                <strong>Desktop</strong><br />WASD to move, mouse to look, click
+                to fire, Escape to pause.
+              </p>
+              <p>
+                <strong>Mobile</strong><br />Left pad moves, drag the right side
+                to look, and hold Fire to shoot.
+              </p>
+              <p>
+                <strong>Combat</strong><br />Only a calibrated head hit is
+                fatal. Shoot an upright corpse again to knock it flat.
+              </p>
+            </div>
+          </section>
+        </section>
+
+        <section
+          id="wave-view-characters"
+          class="wave-view"
+          aria-labelledby="wave-characters-title"
+          hidden
+        >
+          <div class="wave-section-heading">
+            <div>
+              <p class="wave-eyebrow">Personalization</p>
+              <h2 id="wave-characters-title">Character libraries</h2>
+              <p>
+                Choose who can spawn and provide animation frames for each
+                character.
+              </p>
+            </div>
+            <button
+              id="wave-open-effects"
+              class="wave-button wave-button--secondary"
+              type="button"
+            >
+              Blood effects library
+            </button>
+          </div>
+          <div
+            id="wave-character-grid"
+            class="wave-character-grid"
+            aria-live="polite"
+          ></div>
+        </section>
+
+        <section
+          id="wave-view-settings"
+          class="wave-view"
+          aria-labelledby="wave-settings-title"
+          hidden
+        >
+          <div class="wave-section-heading">
+            <div>
+              <p class="wave-eyebrow">Independent configuration</p>
+              <h2 id="wave-settings-title">Wave Survival settings</h2>
+              <p>These values do not change the Battle Royale simulator.</p>
+            </div>
+          </div>
+          <form id="wave-settings-form" class="wave-settings-form">
+            <section class="wave-panel wave-settings-group">
+              <h3>Waves and combat</h3>
+              <div class="wave-field-grid">
+                <label
+                  >Opening enemies<input
+                    name="initialEnemies"
+                    type="number"
+                    min="1"
+                    max="50"
+                    step="1"
+                /></label>
+                <label
+                  >Added each wave<input
+                    name="enemiesPerWave"
+                    type="number"
+                    min="0"
+                    max="20"
+                    step="1"
+                /></label>
+                <label
+                  >Spawn gap (seconds)<input
+                    name="spawnGap"
+                    type="number"
+                    min="0.1"
+                    max="10"
+                    step="0.1"
+                /></label>
+                <label
+                  >Player health<input
+                    name="playerHealth"
+                    type="number"
+                    min="1"
+                    max="1000"
+                    step="1"
+                /></label>
+                <label
+                  >Enemy shot damage<input
+                    name="enemyDamage"
+                    type="number"
+                    min="0"
+                    max="100"
+                    step="1"
+                /></label>
+                <label
+                  >Player fire gap (seconds)<input
+                    name="playerFireGap"
+                    type="number"
+                    min="0.05"
+                    max="2"
+                    step="0.01"
+                /></label>
+              </div>
+            </section>
+
+            <section class="wave-panel wave-settings-group">
+              <h3>Awareness and movement</h3>
+              <div class="wave-field-grid">
+                <label
+                  >Initial wait minimum<input
+                    name="spawnWaitMin"
+                    type="number"
+                    min="0"
+                    max="30"
+                    step="0.1"
+                /></label>
+                <label
+                  >Initial wait maximum<input
+                    name="spawnWaitMax"
+                    type="number"
+                    min="0"
+                    max="30"
+                    step="0.1"
+                /></label>
+                <label
+                  >Detection delay minimum<input
+                    name="detectionMin"
+                    type="number"
+                    min="0"
+                    max="20"
+                    step="0.05"
+                /></label>
+                <label
+                  >Detection delay maximum<input
+                    name="detectionMax"
+                    type="number"
+                    min="0"
+                    max="20"
+                    step="0.1"
+                /></label>
+                <label
+                  >Detection distance<input
+                    name="detectionDistance"
+                    type="number"
+                    min="2"
+                    max="100"
+                    step="0.5"
+                /></label>
+                <label
+                  >Movement speed<input
+                    name="moveSpeed"
+                    type="number"
+                    min="0"
+                    max="10"
+                    step="0.05"
+                /></label>
+                <label
+                  >Lost-sight movement delay<input
+                    name="lostSightDelay"
+                    type="number"
+                    min="0"
+                    max="20"
+                    step="0.1"
+                /></label>
+                <label
+                  >Enemy fire minimum<input
+                    name="enemyFireMin"
+                    type="number"
+                    min="0.1"
+                    max="20"
+                    step="0.1"
+                /></label>
+                <label
+                  >Enemy fire maximum<input
+                    name="enemyFireMax"
+                    type="number"
+                    min="0.1"
+                    max="20"
+                    step="0.1"
+                /></label>
+              </div>
+            </section>
+
+            <section class="wave-panel wave-settings-group">
+              <h3>Frames and death</h3>
+              <div class="wave-field-grid">
+                <label
+                  >Idle cycle minimum<input
+                    name="idleFrameMin"
+                    type="number"
+                    min="0.1"
+                    max="30"
+                    step="0.1"
+                /></label>
+                <label
+                  >Idle cycle maximum<input
+                    name="idleFrameMax"
+                    type="number"
+                    min="0.1"
+                    max="30"
+                    step="0.1"
+                /></label>
+                <label
+                  >Fatal frame minimum<input
+                    name="fatalFrameMin"
+                    type="number"
+                    min="0.05"
+                    max="3"
+                    step="0.01"
+                /></label>
+                <label
+                  >Fatal frame maximum<input
+                    name="fatalFrameMax"
+                    type="number"
+                    min="0.05"
+                    max="3"
+                    step="0.01"
+                /></label>
+                <label
+                  >Non-fatal frame minimum<input
+                    name="nonFatalFrameMin"
+                    type="number"
+                    min="0.05"
+                    max="3"
+                    step="0.01"
+                /></label>
+                <label
+                  >Non-fatal frame maximum<input
+                    name="nonFatalFrameMax"
+                    type="number"
+                    min="0.05"
+                    max="3"
+                    step="0.01"
+                /></label>
+                <label
+                  >Upright corpse chance<input
+                    name="uprightChance"
+                    type="number"
+                    min="0"
+                    max="1"
+                    step="0.05"
+                /></label>
+                <label
+                  >Physical fall duration<input
+                    name="fallDuration"
+                    type="number"
+                    min="0.1"
+                    max="5"
+                    step="0.05"
+                /></label>
+                <label
+                  >Sprite world height<input
+                    name="spriteHeight"
+                    type="number"
+                    min="0.5"
+                    max="10"
+                    step="0.1"
+                /></label>
+                <label
+                  >Center-height multiplier<input
+                    name="centerHeightMultiplier"
+                    type="number"
+                    min="0.5"
+                    max="2"
+                    step="0.05"
+                /></label>
+              </div>
+            </section>
+
+            <section class="wave-panel wave-settings-group">
+              <h3>View and controls</h3>
+              <div class="wave-field-grid">
+                <label
+                  >Mouse sensitivity<input
+                    name="mouseSensitivity"
+                    type="number"
+                    min="0.0005"
+                    max="0.02"
+                    step="0.0001"
+                /></label>
+                <label
+                  >Mobile look sensitivity<input
+                    name="mobileLookSensitivity"
+                    type="number"
+                    min="0.001"
+                    max="0.03"
+                    step="0.0001"
+                /></label>
+                <label
+                  >Arena size<input
+                    name="arenaSize"
+                    type="number"
+                    min="16"
+                    max="80"
+                    step="1"
+                /></label>
+              </div>
+            </section>
+
+            <div class="wave-settings-actions">
+              <button class="wave-button wave-button--primary" type="submit">
+                Save settings
+              </button>
+              <button
+                id="wave-reset-settings"
+                class="wave-button wave-button--ghost"
+                type="button"
+              >
+                Restore defaults
+              </button>
+              <span id="wave-settings-status" role="status"></span>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <section
+      id="wave-game-screen"
+      class="wave-game-screen"
+      hidden
+      aria-label="Wave Survival game"
+    >
+      <div id="wave-canvas-host" class="wave-canvas-host"></div>
+      <div class="wave-game-hud" aria-live="polite">
+        <div><span>Wave</span><strong id="wave-hud-wave">1</strong></div>
+        <div><span>Alive</span><strong id="wave-hud-alive">0</strong></div>
+        <div><span>Health</span><strong id="wave-hud-health">100</strong></div>
+      </div>
+      <div id="wave-crosshair" class="wave-crosshair" aria-hidden="true"></div>
+      <div
+        id="wave-damage-flash"
+        class="wave-damage-flash"
+        aria-hidden="true"
+      ></div>
+      <div id="wave-game-message" class="wave-game-message" role="status"></div>
+      <div class="wave-game-actions">
+        <button
+          id="wave-pause"
+          class="wave-icon-button"
+          type="button"
+          aria-label="Pause"
+        >
+          Ⅱ
+        </button>
+        <button
+          id="wave-fullscreen"
+          class="wave-icon-button"
+          type="button"
+          aria-label="Toggle full screen"
+        >
+          ⛶
+        </button>
+      </div>
+
+      <div
+        id="wave-mobile-controls"
+        class="wave-mobile-controls"
+        aria-hidden="true"
+      >
+        <div id="wave-move-pad" class="wave-touch-pad wave-move-pad">
+          <span></span>
+        </div>
+        <div id="wave-look-pad" class="wave-touch-pad wave-look-pad"></div>
+        <button id="wave-fire" class="wave-fire-button" type="button">
+          Fire
+        </button>
+      </div>
+
+      <div id="wave-launch-overlay" class="wave-overlay-card">
+        <p class="wave-eyebrow">Wave Survival</p>
+        <h2 id="wave-overlay-title">Ready</h2>
+        <p id="wave-overlay-copy">Click or tap to enter the arena.</p>
+        <button
+          id="wave-enter-arena"
+          class="wave-button wave-button--primary"
+          type="button"
+        >
+          Enter arena
+        </button>
+        <button
+          id="wave-exit-game"
+          class="wave-button wave-button--ghost"
+          type="button"
+        >
+          Exit to menu
+        </button>
+      </div>
+    </section>
+
+    <dialog id="wave-library-dialog" class="wave-dialog wave-library-dialog">
+      <form method="dialog" class="wave-dialog-frame">
+        <header class="wave-dialog-header">
+          <div>
+            <p id="wave-library-kicker" class="wave-eyebrow">
+              Character library
+            </p>
+            <h2 id="wave-library-title">Frames</h2>
+          </div>
+          <button
+            class="wave-dialog-close"
+            value="close"
+            aria-label="Close library"
+          >
+            ×
+          </button>
+        </header>
+        <div
+          id="wave-folder-tabs"
+          class="wave-folder-tabs"
+          role="tablist"
+        ></div>
+        <section class="wave-library-toolbar">
+          <div>
+            <h3 id="wave-folder-title">Idle</h3>
+            <p id="wave-folder-description"></p>
+          </div>
+          <div class="wave-library-actions">
+            <label class="wave-button wave-button--secondary">
+              Upload images
+              <input
+                id="wave-frame-upload"
+                type="file"
+                accept="image/png,image/jpeg,image/webp"
+                multiple
+              />
+            </label>
+            <button
+              id="wave-paste-frame"
+              class="wave-button wave-button--secondary"
+              type="button"
+            >
+              Paste image
+            </button>
+          </div>
+        </section>
+        <div id="wave-frame-dropzone" class="wave-frame-dropzone" tabindex="0">
+          Drop images here or paste while this folder is selected.
+        </div>
+        <div id="wave-frame-grid" class="wave-frame-grid"></div>
+        <p
+          id="wave-library-status"
+          class="wave-library-status"
+          role="status"
+        ></p>
+      </form>
+    </dialog>
+
+    <dialog
+      id="wave-calibration-dialog"
+      class="wave-dialog wave-calibration-dialog"
+    >
+      <form method="dialog" class="wave-dialog-frame wave-calibration-frame">
+        <header class="wave-dialog-header">
+          <div>
+            <p class="wave-eyebrow">Hitbox calibration</p>
+            <h2>Mark the head</h2>
+          </div>
+          <button
+            class="wave-dialog-close"
+            value="cancel"
+            aria-label="Close calibration"
+          >
+            ×
+          </button>
+        </header>
+        <p>Click the center of the head, then adjust the circle size.</p>
+        <div id="wave-calibration-stage" class="wave-calibration-stage">
+          <img id="wave-calibration-image" alt="Frame being calibrated" />
+          <span id="wave-calibration-marker" aria-hidden="true"></span>
+        </div>
+        <label class="wave-calibration-radius">
+          Head radius
+          <input
+            id="wave-calibration-radius"
+            type="range"
+            min="0.02"
+            max="0.3"
+            step="0.005"
+          />
+        </label>
+        <div class="wave-dialog-actions">
+          <button
+            id="wave-save-calibration"
+            class="wave-button wave-button--primary"
+            value="default"
+            type="button"
+          >
+            Save calibration
+          </button>
+          <button class="wave-button wave-button--ghost" value="cancel">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <script defer src="./registerSW.js"></script>
+    <script type="module" src="./assets/wave/wave-app.js"></script>
+  </body>
+</html>
