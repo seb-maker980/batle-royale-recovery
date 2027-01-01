@@ -20,7 +20,7 @@ import {
   readClipboardImage,
   saveWaveSettings,
 } from "./wave-storage.js";
-import { WaveGame } from "./wave-engine.js";
+import { WaveGame } from "./wave-engine-v2.js";
 
 const elements = {
   app: document.getElementById("wave-app"),

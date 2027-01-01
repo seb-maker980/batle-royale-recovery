@@ -41,6 +41,7 @@ class WaveEnemy {
     this.character = character;
     this.frames = character.frames;
     this.height = game.settings.spriteHeight;
+    this.mirrored = Math.random() < 0.5;
     this.state = "waiting";
     this.resumeState = "moving";
     this.alive = true;
@@ -96,7 +97,12 @@ class WaveEnemy {
     this.currentFrame = frame;
     this.material.map = frame.texture;
     this.material.needsUpdate = true;
-    this.mesh.scale.set(this.height * frame.aspect, this.height, 1);
+    const horizontalScale = this.height * frame.aspect;
+    this.mesh.scale.set(
+      this.mirrored ? -horizontalScale : horizontalScale,
+      this.height,
+      1,
+    );
   }
 
   scheduleIdleFrame(now) {
@@ -397,6 +403,8 @@ class WaveEnemy {
     this.game.spawnBloodPool(this.root.position, this.root.rotation.y);
   }
 
+  // Mirroring uses a negative mesh scale. Raycaster UV coordinates remain in the
+  // source image space, so alpha and calibrated head checks need no inversion.
   isOpaqueAt(uv) {
     const sample = this.currentFrame?.alpha;
     if (!sample || !uv) {
