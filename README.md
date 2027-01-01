@@ -33,6 +33,7 @@ Open **Wave Survival** from the simulator header or visit `wave.html` directly. 
 - Each spawned character has a 50% chance of being mirrored for the full animation sequence; calibrated hitboxes remain aligned.
 - Calibrated headshots play the fatal sequence. Body shots only stagger.
 - Upright and flat corpse outcomes are chance-based. Shooting an upright corpse again physically knocks it flat.
+- Upright corpse offset and separate upright/flat height multipliers can be calibrated without changing living sprites; falls pivot at the floor/frame intersection.
 - Corpses and blood remain for the entire run.
 - Desktop uses WASD, mouse look, and click-to-fire. Mobile uses movement, look, and fire touch controls.
 

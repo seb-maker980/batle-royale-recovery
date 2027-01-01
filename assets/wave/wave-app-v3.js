@@ -7,7 +7,7 @@ import {
   getFolderDefinition,
   normalizeHead,
   normalizeSettings,
-} from "./wave-config.js";
+} from "./wave-config-v2.js";
 import {
   getAllCharacterAssets,
   getCharacterAsset,
@@ -19,8 +19,8 @@ import {
   mutateGlobalAssets,
   readClipboardImage,
   saveWaveSettings,
-} from "./wave-storage.js";
-import { WaveGame } from "./wave-engine-v2.js";
+} from "./wave-storage-v2.js";
+import { WaveGame } from "./wave-engine-v3.js";
 
 const elements = {
   app: document.getElementById("wave-app"),
