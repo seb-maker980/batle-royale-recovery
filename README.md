@@ -30,6 +30,7 @@ Open **Wave Survival** from the simulator header or visit `wave.html` directly. 
 - Every folder has built-in placeholders and supports upload, drag-and-drop, clipboard paste, reordering, deletion, and per-frame head calibration.
 - Shared folders hold blood-spray animations and persistent blood-pool images.
 - Enemies cycle idle frames, wait, move, detect line of sight after a random delay, then aim and fire.
+- Each spawned character has a 50% chance of being mirrored for the full animation sequence; calibrated hitboxes remain aligned.
 - Calibrated headshots play the fatal sequence. Body shots only stagger.
 - Upright and flat corpse outcomes are chance-based. Shooting an upright corpse again physically knocks it flat.
 - Corpses and blood remain for the entire run.

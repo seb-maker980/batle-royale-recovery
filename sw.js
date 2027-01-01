@@ -1,4 +1,4 @@
-const CACHE_NAME = "battle-royale-recovered-v5";
+const CACHE_NAME = "battle-royale-recovered-v6";
 const CACHE_PREFIX = "battle-royale-recovered-";
 const CORE_FILES = [
   "./",
@@ -9,10 +9,10 @@ const CORE_FILES = [
   "./assets/index-recovered-v5.css",
   "./assets/viewer-enhancements-v3.js",
   "./assets/wave/wave-survival.css",
-  "./assets/wave/wave-app.js",
+  "./assets/wave/wave-app-v2.js",
   "./assets/wave/wave-config.js",
   "./assets/wave/wave-storage.js",
-  "./assets/wave/wave-engine.js",
+  "./assets/wave/wave-engine-v2.js",
   "./assets/vendor/three.module.js",
   "./assets/vendor/three.core.js",
   "./assets/wave/placeholders/idle.png",
