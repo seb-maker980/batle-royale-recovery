@@ -1,5 +1,5 @@
 import * as THREE from "../vendor/three.module.js";
-import { CHARACTER_FOLDERS, GLOBAL_FOLDERS } from "./wave-config.js";
+import { CHARACTER_FOLDERS, GLOBAL_FOLDERS } from "./wave-config-v2.js";
 
 const clamp = (value, minimum, maximum) =>
   Math.min(maximum, Math.max(minimum, value));
@@ -90,17 +90,18 @@ class WaveEnemy {
     this.scheduleIdleFrame(now);
   }
 
-  setFrame(frame) {
+  setFrame(frame, heightMultiplier = 1) {
     if (!frame) {
       return;
     }
     this.currentFrame = frame;
     this.material.map = frame.texture;
     this.material.needsUpdate = true;
-    const horizontalScale = this.height * frame.aspect;
+    this.currentDisplayHeight = this.height * heightMultiplier;
+    const horizontalScale = this.currentDisplayHeight * frame.aspect;
     this.mesh.scale.set(
       this.mirrored ? -horizontalScale : horizontalScale,
-      this.height,
+      this.currentDisplayHeight,
       1,
     );
   }
@@ -351,7 +352,12 @@ class WaveEnemy {
       this.mesh.position.y = this.height / 2;
       if (Math.random() < this.game.settings.uprightChance) {
         this.state = "deadUpright";
-        this.setFrame(randomItem(this.frames.deadUpright));
+        this.setFrame(
+          randomItem(this.frames.deadUpright),
+          this.game.settings.deadUprightHeightMultiplier,
+        );
+        this.mesh.position.y =
+          this.currentDisplayHeight / 2 + this.game.settings.deadUprightOffset;
         this.ensureBloodPool();
       } else {
         this.beginFall(now);
@@ -374,7 +380,9 @@ class WaveEnemy {
     this.state = "falling";
     this.fallStartedAt = now;
     this.frozenYaw = this.root.rotation.y;
-    this.mesh.position.y = this.height / 2;
+    // The pivot stays at floor level. Preserving the frame center means the
+    // fall rotates around the exact floor/frame intersection, including any
+    // configured upright-corpse vertical offset.
     this.pivot.rotation.x = 0;
   }
 
@@ -391,7 +399,11 @@ class WaveEnemy {
     this.pivot.rotation.x = -Math.PI * 0.5;
     this.root.position.y = 0.025;
     this.state = "deadFlat";
-    this.setFrame(randomItem(this.frames.deadFlat));
+    this.setFrame(
+      randomItem(this.frames.deadFlat),
+      this.game.settings.deadFlatHeightMultiplier,
+    );
+    this.mesh.position.y = this.currentDisplayHeight / 2;
     this.ensureBloodPool();
   }
 

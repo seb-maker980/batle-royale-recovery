@@ -6,7 +6,7 @@ import {
   createGlobalAssets,
   normalizeHead,
   normalizeSettings,
-} from "./wave-config.js";
+} from "./wave-config-v2.js";
 
 const WAVE_DB_NAME = "wave-survival-local";
 const WAVE_DB_VERSION = 1;
